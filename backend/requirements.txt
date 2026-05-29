@@ -1,0 +1,5 @@
+pymongo
+faker
+django-cors-headers
+python-dotenv
+django

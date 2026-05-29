@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --font-main: 'Outfit', sans-serif;
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+
+    /* Palette InfoGuinée Ultra Premium */
+    --guinee-green: #009A44;
+    --guinee-green-surface: rgba(0, 154, 68, 0.1);
+    --guinee-green-glow: rgba(0, 154, 68, 0.4);
+
+    --guinee-red: #CE1126;
+    --guinee-red-surface: rgba(206, 17, 38, 0.1);
+    --guinee-red-glow: rgba(206, 17, 38, 0.4);
+
+    --guinee-yellow: #FCD116;
+
+    /* Dark Luxe Theme */
+    --bg-dark: #000000;
+    --bg-card: #0a0a0c;
+    --bg-surface: #121214;
+
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --border-light: rgba(255, 255, 255, 0.05);
+    --border-medium: rgba(255, 255, 255, 0.1);
+
+    --glass: rgba(10, 10, 12, 0.8);
+    --glass-blur: blur(16px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Background Gradients */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(0, 154, 68, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(206, 17, 38, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(252, 209, 22, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* UI Components */
+
+.glass {
+    background: var(--glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-medium);
+}
+
+.card-premium {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-premium:hover {
+    transform: translateY(-8px);
+    border-color: var(--guinee-green-glow);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5),
+        0 0 20px -5px var(--guinee-green-surface);
+}
+
+.btn-primary {
+    background: var(--guinee-green);
+    color: white;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 10px 25px -5px var(--guinee-green-glow);
+}
+
+.btn-primary:hover {
+    background: #008139;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px var(--guinee-green-glow);
+}
+
+/* Utilities */
+.text-gradient-green {
+    background: linear-gradient(135deg, #009A44, #00C853);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-red {
+    background: linear-gradient(135deg, #CE1126, #FF5252);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-medium);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--guinee-green);
+}
+
+/* Layout Containers */
+.container-premium {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
