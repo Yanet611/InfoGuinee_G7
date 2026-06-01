@@ -374,9 +374,10 @@ def search_articles(request):
     query = request.GET.get('q', '')
     category = request.GET.get('category')
     country = request.GET.get('country')
-    
+    article_type = request.GET.get('type')
+
     mongo_query = {}
-    
+
     if query:
         # Case-insensitive regex search on multiple fields
         mongo_query["$or"] = [
@@ -384,19 +385,36 @@ def search_articles(request):
             {"contenu": {"$regex": query, "$options": "i"}},
             {"tags": {"$regex": query, "$options": "i"}}
         ]
-        
+
     if category:
         mongo_query["categorie"] = category
+
     if country:
         mongo_query["pays"] = country
-        
-    try:
-        results = list(db.articles.find(mongo_query).sort("date_publication", -1).limit(50))
-        for r in results: del r['_id']
-        return JsonResponse({"success": True, "results": results})
-    except Exception as e:
-        return JsonResponse({"success": False, "error": str(e)}, status=500)
 
+    if article_type:
+        mongo_query["type"] = article_type
+
+    try:
+        results = list(
+            db.articles.find(mongo_query)
+            .sort("date_publication", -1)
+            .limit(50)
+        )
+
+        for r in results:
+            del r['_id']
+
+        return JsonResponse({
+            "success": True,
+            "results": results
+        })
+
+    except Exception as e:
+        return JsonResponse({
+            "success": False,
+            "error": str(e)
+        }, status=500)
 @csrf_exempt
 def get_feed(request):
     """Personalized feed for user preferences ($in)"""
